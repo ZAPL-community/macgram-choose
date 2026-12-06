@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Набор в команду — Macgram</title>
+<meta name="description" content="Открыт набор в Macgram: разработчик, поддержка, бета-тестер. Анкета на две минуты, ответ приходит в Discord, Telegram или на почту.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0B0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Macgram</span>
+    <span class="brand-sub">набор в команду</span>
+  </a>
+  <span class="topbar-note">декабрь 2026</span>
+</header>
+
+<main id="main">
+
+  <!-- ───────────── ГЛАВНАЯ ───────────── -->
+  <section class="view" id="view-home" data-view="home">
+    <div class="hero">
+      <p class="kicker">Открыт набор · три роли</p>
+      <h1>Собираем команду.<br>Выберите, кем войти.</h1>
+      <p class="lede">Разработка, поддержка и бета-тест — три разные роли и три короткие анкеты. Ответим туда, куда вы укажете: Discord, Telegram или почта.</p>
+    </div>
+
+    <nav class="roles" aria-label="Выберите роль">
+      <a class="role" href="#developer">
+        <span class="role-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5 4.5 12 9 16.5"/><path d="M15 7.5 19.5 12 15 16.5"/><path d="M13.2 5.2l-2.4 13.6"/></svg>
+        </span>
+        <span class="role-body">
+          <span class="role-title">Разработчик</span>
+          <span class="role-desc">Вайбкодер или инженер — стек выбираете вы. Обзвон по договорённости.</span>
+        </span>
+        <span class="role-meta">от 12 лет</span>
+      </a>
+
+      <a class="role" href="#support">
+        <span class="role-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path d="M4.5 14.5a2 2 0 0 1 2-2h.6a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M19.5 14.5a2 2 0 0 0-2-2h-.6a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h.1a2.5 2.5 0 0 0 2.5-2.5z"/><path d="M17 20a3 3 0 0 1-3 1.5h-1.5"/></svg>
+        </span>
+        <span class="role-body">
+          <span class="role-title">Поддержка</span>
+          <span class="role-desc">Отвечать людям, разбираться в тикетах, держать базу знаний в порядке.</span>
+        </span>
+        <span class="role-meta">от 13 лет</span>
+      </a>
+
+      <a class="role" href="#flight">
+        <span class="role-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.2L5.6 17a2.2 2.2 0 0 0 1.9 3.4h9a2.2 2.2 0 0 0 1.9-3.4l-4.9-8.3V3.5"/><path d="M7.6 14.2h8.8"/></svg>
+        </span>
+        <span class="role-body">
+          <span class="role-title">Бета-тестер</span>
+          <span class="role-desc">Первым ловить баги и честно говорить, что сломалось и где.</span>
+        </span>
+        <span class="role-meta">от 10 лет</span>
+      </a>
+    </nav>
+
+    <p class="notice" id="config-notice" hidden>
+      Вебхуки не найдены в <code>assets/config.js</code>. Формы работают, но заявка не уйдёт — см. README.
+    </p>
+
+    <div class="home-foot">
+      <p>Анкета занимает пару минут. Данные уходят только в Discord команды и используются исключительно для связи по этой заявке.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── РАЗРАБОТЧИК ───────────── -->
+  <section class="view" id="view-developer" data-view="developer">
+    <a class="back" href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6"/><path d="M11 7l-5 5 5 5"/></svg>
+      Все роли
+    </a>
+
+    <div class="form-head">
+      <h2>Разработчик</h2>
+      <p>Пишете код сами или собираете продукт с ИИ — расскажите, на чём работаете. Обзвон короткий: познакомиться и обсудить задачи.</p>
+    </div>
+
+    <form class="form" id="form-developer" data-role="developer" novalidate>
+      <div class="row-2">
+        <div class="field" data-type="text" data-label="Ваше имя" data-required="1">
+          <label class="field-label" for="dev-name">Ваше имя <span class="req">*</span></label>
+          <input class="input" id="dev-name" name="dev-name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field" data-type="text" data-label="Ваш возраст" data-required="1" data-number="1" data-min="12" data-max="99">
+          <label class="field-label" for="dev-age">Ваш возраст <span class="req">*</span></label>
+          <input class="input" id="dev-age" name="dev-age" type="number" inputmode="numeric" min="12" max="99" placeholder="от 12">
+        </div>
+      </div>
+
+      <div class="field" data-type="radio" data-label="Специальность" data-required="1">
+        <span class="field-label">Выберите специальность <span class="req">*</span></span>
+        <div class="segmented" role="radiogroup" aria-label="Специальность">
+          <label class="seg"><input type="radio" name="dev-spec" value="vibe" data-label="Вайбкодер"><span>Вайбкодер</span></label>
+          <label class="seg"><input type="radio" name="dev-spec" value="engineer" data-label="Программист"><span>Программист</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-type="stack" data-label="Стек" data-required="1" data-placeholder="Python, Rust, C#…">
+        <span class="field-label">Какой ваш стек <span class="req">*</span></span>
+        <div class="combo" data-combo>
+          <div class="combo-box">
+            <span class="combo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+            </span>
+            <input class="combo-input" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" placeholder="Python, Rust, C#…" autocomplete="off">
+            <div class="combo-list" role="listbox" aria-multiselectable="true" hidden></div>
+          </div>
+          <div class="combo-chips" aria-live="polite"></div>
+        </div>
+        <p class="hint">Можно выбрать несколько. Начните печатать — список отфильтруется.</p>
+      </div>
+
+      <div class="field" data-type="radio" data-label="Готовы пройти обзвон" data-required="1">
+        <span class="field-label">Готовы пройти обзвон <span class="req">*</span></span>
+        <div class="segmented" role="radiogroup" aria-label="Готовы пройти обзвон">
+          <label class="seg"><input type="radio" name="dev-call" value="yes" data-label="Да"><span>Да</span></label>
+          <label class="seg"><input type="radio" name="dev-call" value="no" data-label="Нет"><span>Нет</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-type="time" data-label="Удобное время обзвона" data-required="1">
+        <span class="field-label">В какое время вам удобно пройти обзвон <span class="req">*</span></span>
+        <div class="time-row">
+          <label class="time-box"><span>с</span><input type="time" name="dev-time-from" min="08:30" max="22:00" step="900"></label>
+          <span class="time-dash" aria-hidden="true">—</span>
+          <label class="time-box"><span>до</span><input type="time" name="dev-time-to" min="08:30" max="22:00" step="900"></label>
+        </div>
+        <label class="check"><input type="checkbox" data-anytime><span>Любое свободное время</span></label>
+        <p class="hint">Обзвон идёт с 8:30 до 22:00 по Москве.</p>
+      </div>
+
+      <div class="field" data-type="contact" data-label="Контакт для связи" data-required="1">
+        <span class="field-label">Ваш контакт для связи <span class="req">*</span></span>
+        <div class="segmented segmented--sm" role="radiogroup" aria-label="Способ связи">
+          <label class="seg"><input type="radio" name="dev-channel" value="discord" data-prefix="discord" data-ph="никнейм"><span>Discord</span></label>
+          <label class="seg"><input type="radio" name="dev-channel" value="telegram" data-prefix="t.me/" data-ph="никнейм"><span>Telegram</span></label>
+          <label class="seg"><input type="radio" name="dev-channel" value="email" data-prefix="mail" data-ph="you@example.com"><span>Email</span></label>
+        </div>
+        <div class="plate">
+          <span class="plate-prefix" data-prefix-label>выберите способ</span>
+          <span class="plate-divider" aria-hidden="true"></span>
+          <input class="plate-input" type="text" name="dev-contact" autocomplete="off" placeholder="куда написать" disabled>
+        </div>
+      </div>
+
+      <div class="field" data-type="text" data-label="Портфолио / GitHub">
+        <label class="field-label" for="dev-portfolio">Портфолио или GitHub <span class="opt">не обязательно</span></label>
+        <input class="input" id="dev-portfolio" name="dev-portfolio" type="text" placeholder="ссылка на профиль, репозиторий или пару проектов">
+      </div>
+
+      <div class="trap" aria-hidden="true">
+        <label>Не заполняйте<input type="text" name="dev-website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn" type="submit"><span>Отправить заявку</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="success" hidden>
+      <h3>Заявка отправлена</h3>
+      <p class="success-lead">Разработчик · <span data-success-when></span></p>
+      <p>Мы прочитаем анкету и напишем в указанный контакт, если роль ещё открыта. Если нет — вы ничего не потеряете: заявка просто останется у нас.</p>
+      <div class="success-actions">
+        <a class="btn btn--ghost" href="#home">Вернуться к ролям</a>
+        <button class="linkbtn" type="button" data-reset>Заполнить ещё раз</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ПОДДЕРЖКА ───────────── -->
+  <section class="view" id="view-support" data-view="support">
+    <a class="back" href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6"/><path d="M11 7l-5 5 5 5"/></svg>
+      Все роли
+    </a>
+
+    <div class="form-head">
+      <h2>Поддержка</h2>
+      <p>Здесь важнее не стек, а умение быстро находить ответ и спокойно объяснять его человеку, который уже устал ждать.</p>
+    </div>
+
+    <form class="form" id="form-support" data-role="support" novalidate>
+      <div class="row-2">
+        <div class="field" data-type="text" data-label="Ваше имя" data-required="1">
+          <label class="field-label" for="sup-name">Ваше имя <span class="req">*</span></label>
+          <input class="input" id="sup-name" name="sup-name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field" data-type="text" data-label="Ваш возраст" data-number="1" data-min="13" data-max="99">
+          <label class="field-label" for="sup-age">Ваш возраст <span class="opt">не обязательно, но от 13</span></label>
+          <input class="input" id="sup-age" name="sup-age" type="number" inputmode="numeric" min="13" max="99" placeholder="от 13">
+        </div>
+      </div>
+
+      <div class="field" data-type="rating" data-label="Умение работать с информацией (1–10)" data-required="1">
+        <span class="field-label">Как оцениваете своё умение работать с информацией <span class="req">*</span></span>
+        <div class="rating" role="radiogroup" aria-label="Оценка от 1 до 10">
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="1">1</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="2">2</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="3">3</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="4">4</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="5">5</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="6">6</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="7">7</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="8">8</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="9">9</button>
+          <button class="rate" type="button" role="radio" aria-checked="false" data-value="10">10</button>
+        </div>
+        <p class="hint">1 — теряюсь в объёме, 10 — нахожу нужное за минуту и проверяю источник.</p>
+      </div>
+
+      <div class="field" data-type="checks" data-label="Инструменты">
+        <span class="field-label">С чем уже работали <span class="opt">можно несколько</span></span>
+        <div class="chips" role="group" aria-label="Инструменты">
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Notion">Notion</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Google Docs / Sheets">Google Docs / Sheets</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Jira / YouTrack">Jira / YouTrack</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Figma">Figma</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="База знаний / wiki">База знаний / wiki</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Тикеты в Discord">Тикеты в Discord</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Ни с чем из этого">Ни с чем из этого</button>
+        </div>
+      </div>
+
+      <div class="field" data-type="select" data-label="Занятость в неделю" data-required="1">
+        <label class="field-label" for="sup-hours">Сколько часов в неделю готовы уделять <span class="req">*</span></label>
+        <div class="select-wrap">
+          <select class="input" id="sup-hours" name="sup-hours">
+            <option value="">Выберите вариант</option>
+            <option value="up5">До 5 часов</option>
+            <option value="5-10">5–10 часов</option>
+            <option value="10-20">10–20 часов</option>
+            <option value="20+">Больше 20 часов</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" data-type="radio" data-label="Готовы пройти обзвон" data-required="1">
+        <span class="field-label">Готовы пройти обзвон <span class="req">*</span></span>
+        <div class="segmented" role="radiogroup" aria-label="Готовы пройти обзвон">
+          <label class="seg"><input type="radio" name="sup-call" value="yes" data-label="Да"><span>Да</span></label>
+          <label class="seg"><input type="radio" name="sup-call" value="no" data-label="Нет"><span>Нет</span></label>
+        </div>
+      </div>
+
+      <div class="field" data-type="time" data-label="Удобное время обзвона" data-required="1">
+        <span class="field-label">В какое время вам удобно пройти обзвон <span class="req">*</span></span>
+        <div class="time-row">
+          <label class="time-box"><span>с</span><input type="time" name="sup-time-from" min="08:30" max="22:00" step="900"></label>
+          <span class="time-dash" aria-hidden="true">—</span>
+          <label class="time-box"><span>до</span><input type="time" name="sup-time-to" min="08:30" max="22:00" step="900"></label>
+        </div>
+        <label class="check"><input type="checkbox" data-anytime><span>Любое свободное время</span></label>
+        <p class="hint">Обзвон идёт с 8:30 до 22:00 по Москве.</p>
+      </div>
+
+      <div class="field" data-type="contact" data-label="Контакт для связи" data-required="1">
+        <span class="field-label">Ваш контакт для связи <span class="req">*</span></span>
+        <div class="segmented segmented--sm" role="radiogroup" aria-label="Способ связи">
+          <label class="seg"><input type="radio" name="sup-channel" value="discord" data-prefix="discord" data-ph="никнейм"><span>Discord</span></label>
+          <label class="seg"><input type="radio" name="sup-channel" value="telegram" data-prefix="t.me/" data-ph="никнейм"><span>Telegram</span></label>
+          <label class="seg"><input type="radio" name="sup-channel" value="email" data-prefix="mail" data-ph="you@example.com"><span>Email</span></label>
+        </div>
+        <div class="plate">
+          <span class="plate-prefix" data-prefix-label>выберите способ</span>
+          <span class="plate-divider" aria-hidden="true"></span>
+          <input class="plate-input" type="text" name="sup-contact" autocomplete="off" placeholder="куда написать" disabled>
+        </div>
+      </div>
+
+      <div class="field" data-type="textarea" data-label="Пример из практики">
+        <label class="field-label" for="sup-story">Вспомните случай, когда быстро разобрались в незнакомой теме <span class="opt">не обязательно</span></label>
+        <textarea class="input textarea" id="sup-story" name="sup-story" rows="4" maxlength="600" placeholder="Что было нужно, как искали, чем закончилось. Пара предложений достаточно."></textarea>
+      </div>
+
+      <div class="trap" aria-hidden="true">
+        <label>Не заполняйте<input type="text" name="sup-website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn" type="submit"><span>Отправить заявку</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="success" hidden>
+      <h3>Заявка отправлена</h3>
+      <p class="success-lead">Поддержка · <span data-success-when></span></p>
+      <p>Мы прочитаем анкету и напишем в указанный контакт, если роль ещё открыта. Если нет — вы ничего не потеряете: заявка просто останется у нас.</p>
+      <div class="success-actions">
+        <a class="btn btn--ghost" href="#home">Вернуться к ролям</a>
+        <button class="linkbtn" type="button" data-reset>Заполнить ещё раз</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── БЕТА-ТЕСТЕР ───────────── -->
+  <section class="view" id="view-flight" data-view="flight">
+    <a class="back" href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6"/><path d="M11 7l-5 5 5 5"/></svg>
+      Все роли
+    </a>
+
+    <div class="form-head">
+      <h2>Бета-тестер</h2>
+      <p>Нужны люди, которые пользуются продуктом как обычные пользователи и замечают, когда что-то идёт не так. Опыт в тестировании не обязателен.</p>
+    </div>
+
+    <form class="form" id="form-flight" data-role="flight" novalidate>
+      <div class="row-2">
+        <div class="field" data-type="text" data-label="Ваше имя" data-required="1">
+          <label class="field-label" for="flt-name">Ваше имя <span class="req">*</span></label>
+          <input class="input" id="flt-name" name="flt-name" type="text" autocomplete="name" maxlength="60" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field" data-type="text" data-label="Ваш возраст" data-required="1" data-number="1" data-min="10" data-max="99">
+          <label class="field-label" for="flt-age">Ваш возраст <span class="req">*</span></label>
+          <input class="input" id="flt-age" name="flt-age" type="number" inputmode="numeric" min="10" max="99" placeholder="от 10">
+        </div>
+      </div>
+
+      <div class="field" data-type="checks" data-label="Устройства" data-required="1">
+        <span class="field-label">На каких устройствах сможете тестировать <span class="req">*</span></span>
+        <div class="chips" role="group" aria-label="Устройства">
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Windows">Windows</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="macOS">macOS</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Linux">Linux</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="Android">Android</button>
+          <button class="chipbtn" type="button" aria-pressed="false" data-value="iOS">iOS</button>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field" data-type="select" data-label="Частота тестирования" data-required="1">
+          <label class="field-label" for="flt-frequency">Как часто сможете проверять сборки <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select class="input" id="flt-frequency" name="flt-frequency">
+              <option value="">Выберите вариант</option>
+              <option value="daily">Почти каждый день</option>
+              <option value="2-3">2–3 раза в неделю</option>
+              <option value="weekly">Раз в неделю</option>
+              <option value="rare">Когда попросят</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" data-type="select" data-label="Опыт тестирования" data-required="1">
+          <label class="field-label" for="flt-experience">Есть ли опыт тестирования <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select class="input" id="flt-experience" name="flt-experience">
+              <option value="">Выберите вариант</option>
+              <option value="none">Нет, но хочу попробовать</option>
+              <option value="hobby">Любительский — находил баги в играх и приложениях</option>
+              <option value="pro">Профессиональный — работал в QA</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-type="radio" data-label="Готовы пройти обзвон" data-required="1">
+        <span class="field-label">Готовы пройти обзвон <span class="req">*</span></span>
+        <div class="segmented" role="radiogroup" aria-label="Готовы пройти обзвон">
+          <label class="seg"><input type="radio" name="flt-call" value="yes" data-label="Да"><span>Да</span></label>
+          <label class="seg"><input type="radio" name="flt-call" value="no" data-label="Нет"><span>Нет</span></label>
+        </div>
+        <p class="hint">Если вам меньше 16 — обзвон только в присутствии взрослого.</p>
+      </div>
+
+      <div class="field" data-type="time" data-label="Удобное время обзвона" data-required="1">
+        <span class="field-label">В какое время вам удобно пройти обзвон <span class="req">*</span></span>
+        <div class="time-row">
+          <label class="time-box"><span>с</span><input type="time" name="flt-time-from" min="08:30" max="22:00" step="900"></label>
+          <span class="time-dash" aria-hidden="true">—</span>
+          <label class="time-box"><span>до</span><input type="time" name="flt-time-to" min="08:30" max="22:00" step="900"></label>
+        </div>
+        <label class="check"><input type="checkbox" data-anytime><span>Любое свободное время</span></label>
+        <p class="hint">Обзвон идёт с 8:30 до 22:00 по Москве.</p>
+      </div>
+
+      <div class="field" data-type="contact" data-label="Контакт для связи" data-required="1">
+        <span class="field-label">Ваш контакт для связи <span class="req">*</span></span>
+        <div class="segmented segmented--sm" role="radiogroup" aria-label="Способ связи">
+          <label class="seg"><input type="radio" name="flt-channel" value="discord" data-prefix="discord" data-ph="никнейм"><span>Discord</span></label>
+          <label class="seg"><input type="radio" name="flt-channel" value="telegram" data-prefix="t.me/" data-ph="никнейм"><span>Telegram</span></label>
+          <label class="seg"><input type="radio" name="flt-channel" value="email" data-prefix="mail" data-ph="you@example.com"><span>Email</span></label>
+        </div>
+        <div class="plate">
+          <span class="plate-prefix" data-prefix-label>выберите способ</span>
+          <span class="plate-divider" aria-hidden="true"></span>
+          <input class="plate-input" type="text" name="flt-contact" autocomplete="off" placeholder="куда написать" disabled>
+        </div>
+      </div>
+
+      <div class="field" data-type="textarea" data-label="Что проверить первым">
+        <label class="field-label" for="flt-focus">Что бы вы проверили в первую очередь <span class="opt">не обязательно</span></label>
+        <textarea class="input textarea" id="flt-focus" name="flt-focus" rows="3" maxlength="400" placeholder="Например: установка, вход, длинные сообщения, работа без интернета."></textarea>
+      </div>
+
+      <div class="trap" aria-hidden="true">
+        <label>Не заполняйте<input type="text" name="flt-website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn" type="submit"><span>Отправить заявку</span></button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="success" hidden>
+      <h3>Заявка отправлена</h3>
+      <p class="success-lead">Бета-тестер · <span data-success-when></span></p>
+      <p>Мы напишем в указанный контакт, когда появится следующая сборка для вашей платформы.</p>
+      <div class="success-actions">
+        <a class="btn btn--ghost" href="#home">Вернуться к ролям</a>
+        <button class="linkbtn" type="button" data-reset>Заполнить ещё раз</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>Macgram · набор в команду</span>
+  <span>Заявки уходят в Discord команды. Пишите по существу — читаем всё.</span>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
