@@ -18,10 +18,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 1
+      # actions/checkout не умеет работать с этим репозиторием: он хранится
+      # в формате SHA-256, а checkout тянет коммит по 64-символьному хешу
+      # и получает "couldn't find remote ref". Архив через API работает всегда.
+      - name: Fetch sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p src
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
+            -o src.tar.gz
+          tar -xzf src.tar.gz -C src --strip-components=1
+          ls -la src
 
       - name: Prepare site and inject webhooks
         env:
@@ -30,8 +41,8 @@ jobs:
           FLIGHT: ${{ secrets.FLIGHT }}
         run: |
           mkdir -p _site/assets
-          cp index.html _site/index.html
-          cp assets/style.css assets/app.js _site/assets/
+          cp src/index.html _site/index.html
+          cp src/assets/style.css src/assets/app.js _site/assets/
           touch _site/.nojekyll
           python3 - <<'PY'
           import json, os
@@ -54,6 +65,7 @@ jobs:
           else:
               print("Все три вебхука подставлены.")
           PY
+          ls -la _site/assets
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
