@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: site-deploy
   cancel-in-progress: true
 
 jobs:
@@ -19,48 +19,51 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
 
-      - name: Inject webhook URLs from secrets
+      - name: Prepare site and inject webhooks
         env:
           DEVELOPER: ${{ secrets.DEVELOPER }}
           SUPPORT: ${{ secrets.SUPPORT }}
           FLIGHT: ${{ secrets.FLIGHT }}
         run: |
-          mkdir -p assets
-          cat > assets/config.js <<EOF
-          window.ZAYAVKA_CONFIG = {
-            webhooks: {
-              developer: "${DEVELOPER}",
-              support: "${SUPPORT}",
-              flight: "${FLIGHT}"
-            }
-          };
-          EOF
+          mkdir -p _site/assets
+          cp index.html _site/index.html
+          cp assets/style.css assets/app.js _site/assets/
+          touch _site/.nojekyll
+          python3 - <<'PY'
+          import json, os
 
-      - name: Fail if secrets are missing
-        env:
-          DEVELOPER: ${{ secrets.DEVELOPER }}
-          SUPPORT: ${{ secrets.SUPPORT }}
-          FLIGHT: ${{ secrets.FLIGHT }}
-        run: |
-          missing=""
-          [ -z "$DEVELOPER" ] && missing="$missing DEVELOPER"
-          [ -z "$SUPPORT" ] && missing="$missing SUPPORT"
-          [ -z "$FLIGHT" ] && missing="$missing FLIGHT"
-          if [ -n "$missing" ]; then
-            echo "::warning::Не заданы секреты:$missing — заявки этих ролей не отправятся."
-          else
-            echo "Все три секрета на месте."
-          fi
+          cfg = {
+              "webhooks": {
+                  "developer": os.environ.get("DEVELOPER", ""),
+                  "support": os.environ.get("SUPPORT", ""),
+                  "flight": os.environ.get("FLIGHT", ""),
+              }
+          }
+          body = "window.ZAYAVKA_CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";\n"
+          with open("_site/assets/config.js", "w", encoding="utf-8") as f:
+              f.write(body)
+
+          missing = [k for k, v in cfg["webhooks"].items() if not v]
+          if missing:
+              print("Не заданы ссылки для ролей: " + ", ".join(missing))
+              print("::warning title=Вебхуки не заданы::Добавьте DEVELOPER, SUPPORT, FLIGHT в Settings -> Secrets and variables -> Actions -> Repository secrets, затем перезапустите workflow.")
+          else:
+              print("Все три вебхука подставлены.")
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build
