@@ -1,0 +1,74 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject webhook URLs from secrets
+        env:
+          DEVELOPER: ${{ secrets.DEVELOPER }}
+          SUPPORT: ${{ secrets.SUPPORT }}
+          FLIGHT: ${{ secrets.FLIGHT }}
+        run: |
+          mkdir -p assets
+          cat > assets/config.js <<EOF
+          window.ZAYAVKA_CONFIG = {
+            webhooks: {
+              developer: "${DEVELOPER}",
+              support: "${SUPPORT}",
+              flight: "${FLIGHT}"
+            }
+          };
+          EOF
+
+      - name: Fail if secrets are missing
+        env:
+          DEVELOPER: ${{ secrets.DEVELOPER }}
+          SUPPORT: ${{ secrets.SUPPORT }}
+          FLIGHT: ${{ secrets.FLIGHT }}
+        run: |
+          missing=""
+          [ -z "$DEVELOPER" ] && missing="$missing DEVELOPER"
+          [ -z "$SUPPORT" ] && missing="$missing SUPPORT"
+          [ -z "$FLIGHT" ] && missing="$missing FLIGHT"
+          if [ -n "$missing" ]; then
+            echo "::warning::Не заданы секреты:$missing — заявки этих ролей не отправятся."
+          else
+            echo "Все три секрета на месте."
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
