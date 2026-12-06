@@ -557,7 +557,7 @@
 
       var url = WEBHOOKS[role.key];
       if (!url) {
-        status.textContent = 'Вебхук для этой роли не настроен: добавьте ссылку в assets/config.js или в секреты репозитория.';
+        status.textContent = 'Приём заявок не настроен: для этой роли не задан вебхук. Владельцу сайта — см. DEPLOY.md, раздел про секреты.';
         status.className = 'status is-error';
         return;
       }
