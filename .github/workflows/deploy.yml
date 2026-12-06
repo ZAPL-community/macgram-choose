@@ -1,4 +1,4 @@
-name: Deploy site
+﻿name: Deploy site
 
 on:
   push:
@@ -47,22 +47,34 @@ jobs:
           python3 - <<'PY'
           import json, os
 
-          cfg = {
-              "webhooks": {
-                  "developer": os.environ.get("DEVELOPER", ""),
-                  "support": os.environ.get("SUPPORT", ""),
-                  "flight": os.environ.get("FLIGHT", ""),
-              }
-          }
+          BASE = "https://discord.com/api/webhooks/"
+
+          def normalize(raw):
+              v = (raw or "").strip().strip('"').strip("'")
+              if not v:
+                  return ""
+              if v.startswith("http://") or v.startswith("https://"):
+                  return v
+              return BASE + v.lstrip("/")
+
+          names = {"developer": "DEVELOPER", "support": "SUPPORT", "flight": "FLIGHT"}
+          hooks = {key: normalize(os.environ.get(env, "")) for key, env in names.items()}
+          cfg = {"webhooks": hooks}
+
           body = "window.ZAYAVKA_CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";\n"
           with open("_site/assets/config.js", "w", encoding="utf-8") as f:
               f.write(body)
 
-          missing = [k for k, v in cfg["webhooks"].items() if not v]
+          missing = [k for k, v in hooks.items() if not v]
+          broken = [k for k, v in hooks.items() if v and not v.startswith(BASE)]
+
           if missing:
-              print("Не заданы ссылки для ролей: " + ", ".join(missing))
-              print("::warning title=Вебхуки не заданы::Добавьте DEVELOPER, SUPPORT, FLIGHT в Settings -> Secrets and variables -> Actions -> Repository secrets, затем перезапустите workflow.")
-          else:
+              print("Пустые секреты: " + ", ".join(names[k] for k in missing))
+              print("::warning title=Вебхуки не заданы::Добавьте DEVELOPER, SUPPORT, FLIGHT в Settings -> Secrets and variables -> Actions -> Repository secrets и перезапустите workflow.")
+          if broken:
+              print("Не похоже на ссылку вебхука: " + ", ".join(names[k] for k in broken))
+              print("::warning title=Проверьте формат ссылок::Нужен вид https://discord.com/api/webhooks/<id>/<token> или просто <id>/<token>.")
+          if not missing and not broken:
               print("Все три вебхука подставлены.")
           PY
           ls -la _site/assets
